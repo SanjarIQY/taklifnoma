@@ -1,0 +1,39 @@
+.gitignore
+  s_24b426bc164cdb::t_b9517c9901f706 1-3
+assets/floral.svg
+  s_24b426bc164cdb::t_94802f45e9005a 1-103
+assets/sprig.svg
+  s_24b426bc164cdb::t_25e4726120d0cd 1-44
+assets/wash.svg
+  s_24b426bc164cdb::t_e284b22e507b1a 1-32
+havola.html
+  s_24b426bc164cdb::t_b97f0ce5636721 1-126
+index.html
+  s_24b426bc164cdb::t_527e1db0956e55 1-569
+kir/index.html
+  s_24b426bc164cdb::t_f028ea02129e24 1-44
+serve.py
+  s_24b426bc164cdb::t_36c656be0f59a8 1-165
+README.md
+  s_24b426bc164cdb::t_af9843aefb1636 1-63
+assets/favicon.svg
+  s_24b426bc164cdb::t_a49e3c1ca10416 1-20
+og-card.html
+  s_24b426bc164cdb::t_cac5c9502f3871 1-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "121c0446e35fa4fb24a0e40f7f7b21c7be31efb4",
+  "prompts": {},
+  "sessions": {
+    "s_24b426bc164cdb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9dedd814-006d-4742-b16f-98d103b8491d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Sanjar <102430078+SanjarIQY@users.noreply.github.com>"
+    }
+  }
+}
