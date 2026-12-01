@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none">
+<defs>
+  <filter id="b4" filterUnits="userSpaceOnUse" x="-20" y="-20" width="300" height="104"><feGaussianBlur stdDeviation="4"/></filter>
+  <path id="lo" d="M0 0C10 -11 28 -11 40 0C28 9 10 9 0 0Z" vector-effect="non-scaling-stroke"/>
+  <path id="lv" d="M2 0C14 -1.6 26 -1.6 37 0" vector-effect="non-scaling-stroke"/>
+  <g id="leaf">
+    <use href="#lo" fill="#B7C4A8" fill-opacity="0.5" stroke="#7D8B72" stroke-width="0.9" stroke-linejoin="round"/>
+    <use href="#lv" stroke="#7D8B72" stroke-width="0.6" stroke-linecap="round"/>
+  </g>
+  <path id="po" d="M0 0C-12 -8 -15 -26 -4 -33C-1 -35 3 -35 6 -33C16 -26 12 -8 0 0Z" vector-effect="non-scaling-stroke"/>
+  <g id="petal">
+    <use href="#po" fill="#FFFFFF" fill-opacity="0.94" stroke="#8C9685" stroke-width="0.9" stroke-linejoin="round"/>
+  </g>
+  <g id="flower">
+    <use href="#petal" transform="rotate(142) scale(1.05)"/>
+    <use href="#petal" transform="rotate(288)"/>
+    <use href="#petal" transform="rotate(68) scale(0.95)"/>
+    <use href="#petal" transform="rotate(214) scale(0.92)"/>
+    <use href="#petal"/>
+    <circle r="6" fill="#EADFBB"/>
+    <g fill="#A8935A">
+      <circle cx="-5" cy="-6" r="1.6"/><circle cx="1" cy="-8" r="1.6"/><circle cx="6" cy="-4" r="1.6"/><circle cx="7" cy="3" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="-5" cy="6" r="1.6"/><circle cx="-8" cy="0" r="1.6"/>
+    </g>
+  </g>
+  <g id="bud">
+    <path d="M0 0C-7 -7 -7 -18 0 -25C7 -18 7 -7 0 0Z" fill="#FFFFFF" fill-opacity="0.94" stroke="#8C9685" stroke-width="0.9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <path d="M-3.5 -1C-9 -4 -10 -10 -7 -14C-3 -10 -1 -5 0 0C1 -5 3 -10 7 -14C10 -10 9 -4 3.5 -1Z" fill="#B7C4A8" fill-opacity="0.85" stroke="#7D8B72" stroke-width="0.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g id="branch">
+    <path d="M142 36C164 40 190 38 216 28" stroke="#7D8B72" stroke-width="0.9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <use href="#leaf" transform="translate(154 38) rotate(-30) scale(0.5)"/>
+    <use href="#leaf" transform="translate(158 38.6) rotate(36) scale(0.5)"/>
+    <use href="#leaf" transform="translate(174 39) rotate(-38) scale(0.46)"/>
+    <use href="#leaf" transform="translate(178 39) rotate(28) scale(0.46)"/>
+    <use href="#leaf" transform="translate(194 36.4) rotate(-46) scale(0.4)"/>
+    <use href="#leaf" transform="translate(198 35.4) rotate(18) scale(0.4)"/>
+    <use href="#bud" transform="translate(217 27.6) rotate(72) scale(0.48)"/>
+  </g>
+</defs>
+<circle cx="130" cy="36" r="16" fill="#B9B29E" fill-opacity="0.4" filter="url(#b4)"/>
+<use href="#branch"/>
+<use href="#branch" transform="translate(260 0) scale(-1 1)"/>
+<use href="#flower" transform="translate(130 34) rotate(10) scale(0.5)"/>
+</svg>

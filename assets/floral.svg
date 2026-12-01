@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+<defs>
+  <filter id="b6" filterUnits="userSpaceOnUse" x="-80" y="-80" width="560" height="560"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="b18" filterUnits="userSpaceOnUse" x="-80" y="-80" width="560" height="560"><feGaussianBlur stdDeviation="18"/></filter>
+
+  <path id="lo" d="M0 0C10 -11 28 -11 40 0C28 9 10 9 0 0Z" vector-effect="non-scaling-stroke"/>
+  <path id="lv" d="M2 0C14 -1.6 26 -1.6 37 0" vector-effect="non-scaling-stroke"/>
+  <g id="leaf">
+    <use href="#lo" fill="#B7C4A8" fill-opacity="0.5" stroke="#7D8B72" stroke-width="0.9" stroke-linejoin="round"/>
+    <use href="#lv" stroke="#7D8B72" stroke-width="0.6" stroke-linecap="round"/>
+  </g>
+
+  <path id="po" d="M0 0C-12 -8 -15 -26 -4 -33C-1 -35 3 -35 6 -33C16 -26 12 -8 0 0Z" vector-effect="non-scaling-stroke"/>
+  <path id="pv" d="M0 -6C-1 -13 -1 -19 -2 -25M1.5 -6C3 -11 4 -15 5 -20" vector-effect="non-scaling-stroke"/>
+  <g id="petal">
+    <use href="#po" fill="#FFFFFF" fill-opacity="0.94" stroke="#8C9685" stroke-width="0.9" stroke-linejoin="round"/>
+    <use href="#pv" stroke="#B3BAAB" stroke-width="0.6" stroke-linecap="round"/>
+  </g>
+  <g id="flower">
+    <use href="#petal" transform="rotate(142) scale(1.05)"/>
+    <use href="#petal" transform="rotate(288)"/>
+    <use href="#petal" transform="rotate(68) scale(0.95)"/>
+    <use href="#petal" transform="rotate(214) scale(0.92)"/>
+    <use href="#petal"/>
+    <circle r="5.5" fill="#EADFBB"/>
+    <path d="M0 0L-5 -6M0 0L1 -8M0 0L6 -4M0 0L7 3M0 0L2 8M0 0L-5 6M0 0L-8 0" stroke="#A8935A" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+    <g fill="#A8935A">
+      <circle cx="-5" cy="-6" r="1.3"/><circle cx="1" cy="-8" r="1.3"/><circle cx="6" cy="-4" r="1.3"/><circle cx="7" cy="3" r="1.3"/><circle cx="2" cy="8" r="1.3"/><circle cx="-5" cy="6" r="1.3"/><circle cx="-8" cy="0" r="1.3"/>
+    </g>
+  </g>
+  <g id="half">
+    <use href="#petal" transform="rotate(-38) scale(0.9)"/>
+    <use href="#petal" transform="rotate(38) scale(0.9)"/>
+    <use href="#petal" transform="scale(1.02)"/>
+    <path d="M-7 0C-4 6 4 6 7 0Z" fill="#B7C4A8" stroke="#7D8B72" stroke-width="0.9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g id="bud">
+    <path d="M0 0C-7 -7 -7 -18 0 -25C7 -18 7 -7 0 0Z" fill="#FFFFFF" fill-opacity="0.94" stroke="#8C9685" stroke-width="0.9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <path d="M-3.5 -1C-9 -4 -10 -10 -7 -14C-3 -10 -1 -5 0 0C1 -5 3 -10 7 -14C10 -10 9 -4 3.5 -1Z" fill="#B7C4A8" fill-opacity="0.85" stroke="#7D8B72" stroke-width="0.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g id="sprig">
+    <path d="M0 0C2 14 6 28 12 44M3 16L-5 25M6 28L15 33M9 37L4 47" stroke="#7D8B72" stroke-width="0.8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <g fill="#EFE8D2" stroke="#9C9471" stroke-width="0.7">
+      <circle cx="12.5" cy="46.5" r="2.6" vector-effect="non-scaling-stroke"/>
+      <circle cx="-6" cy="27" r="2.6" vector-effect="non-scaling-stroke"/>
+      <circle cx="17" cy="34" r="2.6" vector-effect="non-scaling-stroke"/>
+      <circle cx="3" cy="49" r="2.6" vector-effect="non-scaling-stroke"/>
+    </g>
+  </g>
+</defs>
+
+<g filter="url(#b18)">
+  <ellipse cx="120" cy="100" rx="130" ry="70" transform="rotate(35 120 100)" fill="#C5D0B8" fill-opacity="0.36"/>
+  <ellipse cx="56" cy="210" rx="52" ry="96" fill="#C5D0B8" fill-opacity="0.28"/>
+  <ellipse cx="210" cy="50" rx="80" ry="36" fill="#D3DDE0" fill-opacity="0.32"/>
+</g>
+
+<g stroke="#7D8B72" stroke-width="0.9" stroke-linecap="round">
+  <path d="M-12 44C60 56 130 92 196 176" vector-effect="non-scaling-stroke"/>
+  <path d="M36 -12C84 30 170 44 262 58" vector-effect="non-scaling-stroke"/>
+  <path d="M-12 124C30 150 62 214 74 290" vector-effect="non-scaling-stroke"/>
+  <path d="M146 126C164 116 178 114 196 116" vector-effect="non-scaling-stroke"/>
+  <path d="M150 34C170 20 190 14 214 12" vector-effect="non-scaling-stroke"/>
+  <path d="M40 176C28 196 22 214 22 236" vector-effect="non-scaling-stroke"/>
+</g>
+
+<g>
+  <use href="#leaf" transform="translate(132 110) rotate(42) scale(1.15)"/>
+  <use href="#leaf" transform="translate(140 104) rotate(-8) scale(0.95)"/>
+  <use href="#leaf" transform="translate(160 138) rotate(70) scale(0.9)"/>
+  <use href="#leaf" transform="translate(168 146) rotate(12) scale(0.85)"/>
+  <use href="#leaf" transform="translate(66 118) rotate(128) scale(0.95)"/>
+  <use href="#leaf" transform="translate(60 62) rotate(205) scale(0.9)"/>
+  <use href="#leaf" transform="translate(96 44) rotate(-70) scale(0.9)"/>
+  <use href="#leaf" transform="translate(232 54) rotate(-32) scale(0.85)"/>
+  <use href="#leaf" transform="translate(238 60) rotate(48) scale(0.9)"/>
+  <use href="#leaf" transform="translate(24 146) rotate(108) scale(0.9)"/>
+  <use href="#leaf" transform="translate(66 226) rotate(24) scale(0.95)"/>
+  <use href="#leaf" transform="translate(70 238) rotate(118) scale(1)"/>
+  <use href="#leaf" transform="translate(72 262) rotate(40) scale(0.7)"/>
+  <use href="#leaf" transform="translate(86 178) rotate(60) scale(0.8)"/>
+</g>
+
+<use href="#sprig" transform="translate(112 134) rotate(-8) scale(1.1)"/>
+<use href="#sprig" transform="translate(236 74) rotate(-62)"/>
+
+<g filter="url(#b6)" fill="#B9B29E" fill-opacity="0.42">
+  <circle cx="102" cy="94" r="40"/>
+  <circle cx="198" cy="64" r="28"/>
+  <circle cx="55" cy="181" r="26"/>
+  <circle cx="204" cy="186" r="18"/>
+</g>
+
+<use href="#bud" transform="translate(264 58) rotate(100)"/>
+<use href="#bud" transform="translate(74 292) rotate(172)"/>
+<use href="#bud" transform="translate(198 116) rotate(88) scale(0.8)"/>
+<use href="#bud" transform="translate(216 12) rotate(84) scale(0.7)"/>
+<use href="#bud" transform="translate(22 238) rotate(182) scale(0.75)"/>
+<use href="#half" transform="translate(198 178) rotate(140) scale(0.95)"/>
+<use href="#flower" transform="translate(196 60) rotate(-24) scale(0.92)"/>
+<use href="#flower" transform="translate(52 176) rotate(40) scale(0.86)"/>
+<use href="#flower" transform="translate(98 88) rotate(12) scale(1.3)"/>
+</svg>

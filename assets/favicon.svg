@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs>
+  <radialGradient id="hi" cx="0.34" cy="0.3" r="0.78">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.4"/>
+    <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000000" stop-opacity="0.3"/>
+  </radialGradient>
+</defs>
+<path d="M94.95 37.75Q97.5 50 93.45 61.4Q89.4 72.75 81.95 82.6Q74.5 92.4 62.25 94.45Q50 96.5 37.6 94.7Q25.25 92.9 17.9 82.8Q10.6 72.75 6.55 61.4Q2.5 50 5.05 37.75Q7.6 25.5 17.4 18.05Q27.25 10.6 38.6 6.55Q50 2.5 61.6 6.1Q73.25 9.7 82.8 17.6Q92.4 25.5 94.95 37.75Z" fill="#667257"/>
+<path d="M94.95 37.75Q97.5 50 93.45 61.4Q89.4 72.75 81.95 82.6Q74.5 92.4 62.25 94.45Q50 96.5 37.6 94.7Q25.25 92.9 17.9 82.8Q10.6 72.75 6.55 61.4Q2.5 50 5.05 37.75Q7.6 25.5 17.4 18.05Q27.25 10.6 38.6 6.55Q50 2.5 61.6 6.1Q73.25 9.7 82.8 17.6Q92.4 25.5 94.95 37.75Z" fill="url(#hi)"/>
+<circle cx="50" cy="50" r="32" fill="#000000" fill-opacity="0.1"/>
+<circle cx="49.2" cy="49.2" r="32" fill="none" stroke="#000000" stroke-opacity="0.3" stroke-width="1.8"/>
+<circle cx="50.8" cy="50.8" r="32" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.8"/>
+<g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="30" text-anchor="middle">
+  <text x="35.8" y="61" fill="#000000" fill-opacity="0.3">S</text>
+  <text x="65.8" y="61" fill="#000000" fill-opacity="0.3">M</text>
+  <text x="35" y="60.2" fill="#FFFFFF" fill-opacity="0.94">S</text>
+  <text x="65" y="60.2" fill="#FFFFFF" fill-opacity="0.94">M</text>
+</g>
+</svg>

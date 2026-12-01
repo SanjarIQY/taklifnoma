@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehmonlar uchun havolalar</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<style>
+  :root { --ink: #4A5046; --soft: #5F6659; --accent: #667257; --line: #C9CDBD; --paper: #F7F6EE; --card: #FCFBF6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.5; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { margin: 0 0 6px; font-size: 26px; font-weight: 600; }
+  p.lead { margin: 0 0 24px; color: var(--soft); }
+  label { display: block; margin: 18px 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  input, textarea, select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--ink); font: inherit; }
+  textarea { min-height: 180px; resize: vertical; }
+  select { min-height: 48px; }
+  input:focus, textarea:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hint { margin: 6px 0 0; font-size: 14px; color: var(--soft); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 28px 0 12px; }
+  .bar h2 { margin: 0; font-size: 18px; font-weight: 600; flex: 1 1 auto; }
+  button { min-height: 44px; padding: 0 16px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--accent); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+  li .who { flex: 0 0 150px; font-weight: 600; }
+  li a { flex: 1 1 220px; min-width: 0; color: var(--ink); overflow-wrap: anywhere; font-size: 14px; }
+  .empty { padding: 20px 14px; border: 1px dashed var(--line); border-radius: 4px; color: var(--soft); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mehmonlar uchun havolalar</h1>
+  <p class="lead">Har bir mehmonga oʻz ismi yozilgan taklifnoma havolasini tayyorlaydi. Bu sahifa faqat siz uchun — mehmonlarga yuborilmaydi.</p>
+
+  <label for="base">Taklifnoma manzili</label>
+  <input id="base" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+  <p class="hint">Sayt joylangan manzil, masalan: https://sizning-domen.uz/taklifnoma/</p>
+
+  <label for="script">Yozuv</label>
+  <select id="script">
+    <option value="lat">Lotin — Aziz Ilhom aka!</option>
+    <option value="kir">Кирилл — Азиз Илҳом ака!</option>
+  </select>
+  <p class="hint">Kirill tanlansa, taklifnoma toʻliq kirillchada ochiladi. Ismlarni ham kirillchada yozing.</p>
+
+  <label for="names">Mehmonlar (har bir qatorga bittadan)</label>
+  <textarea id="names" spellcheck="false" placeholder="Ilhom aka&#10;Dilnoza opa&#10;Aziz va oilasi"></textarea>
+  <p class="hint">Ism taklifnomada «Aziz …!» dan keyin shu koʻrinishda chiqadi.</p>
+
+  <div class="bar">
+    <h2>Havolalar <span id="count"></span></h2>
+    <button id="copyAll" type="button" class="ghost">Hammasini nusxalash</button>
+  </div>
+  <div id="empty" class="empty">Ismlarni yozing — havolalar shu yerda paydo boʻladi.</div>
+  <ul id="list"></ul>
+</main>
+<script>
+(function () {
+  "use strict";
+  var base = document.getElementById("base");
+  var names = document.getElementById("names");
+  var script = document.getElementById("script");
+  var list = document.getElementById("list");
+  var empty = document.getElementById("empty");
+  var count = document.getElementById("count");
+  var copyAll = document.getElementById("copyAll");
+
+  // Default: the folder this page is served from.
+  base.value = window.location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "");
+
+  function linkFor(name) {
+    var b = base.value.trim().replace(/[?#].*$/, "");
+    // Also encode ' ! ( ) * — messengers often stop a link at those characters.
+    var slug = encodeURIComponent(name.replace(/\s+/g, "_")).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+    // Cyrillic links go through the kir/ folder, so messengers show the Cyrillic preview card.
+    return b.replace(/\/?$/, "/") + (script.value === "kir" ? "kir/" : "") + "?guest=" + slug;
+  }
+  function rows() {
+    return names.value.split(/\r?\n/).map(function (s) { return s.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+  }
+  function copy(text, btn, label) {
+    var done = function () { btn.textContent = "Nusxalandi"; setTimeout(function () { btn.textContent = label; }, 1600); };
+    var fallback = function () {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  function render() {
+    var items = rows();
+    list.textContent = "";
+    empty.style.display = items.length ? "none" : "block";
+    count.textContent = items.length ? "(" + items.length + ")" : "";
+    items.forEach(function (name) {
+      var url = linkFor(name);
+      var li = document.createElement("li");
+      var who = document.createElement("span"); who.className = "who"; who.textContent = name;
+      var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = url;
+      var btn = document.createElement("button"); btn.type = "button"; btn.textContent = "Nusxalash";
+      btn.addEventListener("click", function () { copy(url, btn, "Nusxalash"); });
+      li.appendChild(who); li.appendChild(a); li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+  copyAll.addEventListener("click", function () {
+    var text = rows().map(function (n) { return n + ": " + linkFor(n); }).join("\n");
+    if (text) copy(text, copyAll, "Hammasini nusxalash");
+  });
+  script.addEventListener("change", render);
+  base.addEventListener("input", render);
+  names.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Link preview picture</title>
+<meta name="robots" content="noindex">
+<!--
+  Source of the link-preview pictures (assets/og.jpg and assets/og-kir.jpg).
+  Open at a 600×315 window and save a screenshot:
+    og-card.html            -> assets/og.jpg      (Latin)
+    og-card.html?lang=kir   -> assets/og-kir.jpg  (Cyrillic)
+-->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&family=Montserrat:wght@500&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 600px; height: 315px; overflow: hidden; background: #F7F6EE; }
+  .card { zoom: 0.5; position: relative; width: 1200px; height: 630px; overflow: hidden; font-family: Jost, sans-serif; color: #4A5046; font-variant-numeric: lining-nums; }
+  html.kir .card { font-family: Montserrat, sans-serif; }
+  .wash { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fl { position: absolute; width: 400px; }
+  .tl { left: -14px; top: -14px; }
+  .tr { right: -14px; top: -14px; transform: scaleX(-1); }
+  .bl { left: -14px; bottom: -14px; transform: scaleY(-1); }
+  .br { right: -14px; bottom: -14px; transform: rotate(180deg); }
+  .frame { position: absolute; left: 150px; right: 150px; top: 62px; bottom: 62px; background: rgba(252, 251, 246, 0.9); box-shadow: 0 30px 50px -30px rgba(70, 80, 60, 0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .frame::after { content: ""; position: absolute; inset: 12px; border: 1px solid #A9B39E; pointer-events: none; }
+  .eyebrow { margin: 0; font-size: 25px; line-height: 30px; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; }
+  html.kir .eyebrow { font-size: 23px; letter-spacing: 0.32em; }
+  .names { margin: 30px 0 0; font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; font-size: 78px; line-height: 92px; color: #667257; white-space: nowrap; }
+  html.kir .names { font-size: 70px; }
+  .names .and { font-weight: 400; font-size: 46px; color: #5F6659; padding: 0 4px; }
+  .rule { width: 90px; height: 1px; margin: 28px 0 26px; background: #A9B39E; }
+  .date { margin: 0; font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 54px; line-height: 60px; }
+  .venue { margin: 14px 0 0; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: #5F6659; }
+  html.kir .venue { font-size: 22px; letter-spacing: 0.22em; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="wash" src="assets/wash.svg" alt="">
+  <img class="fl tl" src="assets/floral.svg" alt="">
+  <img class="fl tr" src="assets/floral.svg" alt="">
+  <img class="fl bl" src="assets/floral.svg" alt="">
+  <img class="fl br" src="assets/floral.svg" alt="">
+  <div class="frame">
+    <p class="eyebrow" data-kir="Никоҳ оқшомига таклифнома">Nikoh oqshomiga taklifnoma</p>
+    <p class="names"><span data-kir="Сардорбек">Sardorbek</span> <span class="and" data-kir="ва">va</span> <span data-kir="Мухлисахон">Muhlisaxon</span></p>
+    <div class="rule"></div>
+    <p class="date" data-kir="19 декабрь 2026 · соат 18:00">19 dekabr 2026 · soat 18:00</p>
+    <p class="venue" data-kir="«Бахтиёр» банкет зали">«Baxtiyor» banket zali</p>
+  </div>
+</div>
+<script>
+  if (/[?&]lang=(kir|cyr)/i.test(location.search)) {
+    document.documentElement.classList.add("kir");
+    document.querySelectorAll("[data-kir]").forEach(function (el) { el.textContent = el.getAttribute("data-kir"); });
+  }
+</script>
+</body>
+</html>
