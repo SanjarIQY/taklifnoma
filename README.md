@@ -1,4 +1,4 @@
-# Sardorbek va Muhlisaxon — taklifnoma
+# Sardorbek va Muxlisaxon — taklifnoma
 
 A static wedding-invitation page, published with GitHub Pages at
 
