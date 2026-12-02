@@ -1,0 +1,19 @@
+index.html
+  s_24b426bc164cdb::t_9be64897e2bf3a 392
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e7077a20bb6269cd5125bd0e3498e1fe4983beb2",
+  "prompts": {},
+  "sessions": {
+    "s_24b426bc164cdb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9dedd814-006d-4742-b16f-98d103b8491d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Sanjar <102430078+SanjarIQY@users.noreply.github.com>"
+    }
+  }
+}
