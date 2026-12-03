@@ -1,0 +1,23 @@
+index.html
+  s_24b426bc164cdb::t_784e7ef0fac23f 12,260-261,304,352,442
+kir/index.html
+  s_24b426bc164cdb::t_fe663e82a731d4 12
+serve.py
+  s_24b426bc164cdb::t_8986eaf4eda3dc 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "140549387d4c2f78279d390fe8db7e4e6ac4da0d",
+  "prompts": {},
+  "sessions": {
+    "s_24b426bc164cdb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9dedd814-006d-4742-b16f-98d103b8491d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Sanjar <102430078+SanjarIQY@users.noreply.github.com>"
+    }
+  }
+}
